@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Eco Barjeel Demo</title>
+<style>
+  body { 
+    font-family: Arial, sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    background: #eef2f3; 
+    color: #333;
+  }
+  header {
+    background: #4caf50;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.5em;
+  }
+  .section {
+    background: white;
+    margin: 15px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  h2 { margin-top: 0; color: #4caf50; }
+  p { margin: 5px 0; }
+  .alert { color: #d32f2f; font-weight: bold; }
+  .suggestion { color: #1976d2; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<header>🌤 Smart Eco Barjeel Live Demo</header>
+
+<div class="section">
+  <h2>Weather & Environment</h2>
+  <p>🌡 Outdoor Temp: <span id="outdoorTemp">39</span>°C</p>
+  <p>💧 Outdoor Humidity: <span id="outdoorHumidity">70</span>% RH</p>
+  <p>☀ Forecast: Clear skies, ~10 hours of sunshine/day</p>
+</div>
+
+<div class="section">
+  <h2>Indoor Conditions</h2>
+  <p>🌡 Room Temp: <span id="roomTemp">33</span>°C</p>
+  <p>💧 Room Humidity: <span id="roomHumidity">55</span>% RH</p>
+</div>
+
+<div class="section">
+  <h2>Solar Energy Status</h2>
+  <p>⚡ Current Output: <span id="solarOutput">3.5</span> kW</p>
+  <p>🔋 Energy Absorbed: <span id="solarEnergy">9</span> kWh in the past hour</p>
+  <p>🔧 Powering: Fans + Dehumidifier</p>
+</div>
+
+<div class="section">
+  <h2>Alerts & Suggestions</h2>
+  <p class="alert" id="alertText">⚠ Alert: Solar panel output stable</p>
+  <p class="suggestion">💡 Suggestion: Backup generator or stored energy will kick in if output falls below threshold</p>
+</div>
+
+<script>
+  // Function to simulate small changes
+  function randomChange(value, range) {
+    return (value + (Math.random() * range*2 - range)).toFixed(1);
+  }
+
+  function updateDemo() {
+    // Indoor
+    document.getElementById('roomTemp').textContent = randomChange(33, 0.5);
+    document.getElementById('roomHumidity').textContent = randomChange(55, 2);
+
+    // Outdoor
+    document.getElementById('outdoorTemp').textContent = randomChange(39, 1);
+    document.getElementById('outdoorHumidity').textContent = randomChange(70, 5);
+
+    // Solar
+    const solarOutput = randomChange(3.5, 0.5);
+    document.getElementById('solarOutput').textContent = solarOutput;
+    document.getElementById('solarEnergy').textContent = randomChange(9, 1);
+
+    // Trigger alert if solar output dips
+    const alertText = document.getElementById('alertText');
+    if (solarOutput < 3) {
+      alertText.textContent = "⚠ Alert: Solar panel output dipping — cloud cover expected soon";
+    } else {
+      alertText.textContent = "⚠ Alert: Solar panel output stable";
+    }
+  }
+
+  // Update every 2 seconds
+  setInterval(updateDemo, 2000);
+</script>
+
+</body>
+</html>
